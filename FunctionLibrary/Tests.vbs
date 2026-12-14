@@ -186,7 +186,7 @@ Sub TC_C9652592_CreateSalesOrder(dictData)
 
     ' Root cause of the failure: the wave runs in a batch, the Work page was opened before the work existed (empty grid, Complete work disabled).
     VerifyTrue D365_WaitWorkRows(180, "Step 15"), "Step 15 - Work of the order is listed"
-
+    Wait 20
     ' Steps 16-19: complete the work as the work user
     status = D365_CompleteWork(workUser, "Steps 16-19 - Complete work")
     If Not status Then Exit Sub
@@ -339,7 +339,7 @@ Sub TC_C9652910_SalesOrderMultiSkuAllocated(dictData)
     If Not status Then Exit Sub
     VerifyObjectExist GetPage().WebElement("xpath:=(//*[@data-dyn-controlname='WHSWorkTable' or normalize-space(text())='Work'])[1]"), 20, "Step 17 - Work page is open"
     VerifyTrue D365_WaitWorkRows(300, "Step 17"), "Step 17 - Work of the order is listed"
-
+    Wait 20
     ' Steps 18-21: Work > Complete work, user, Validate, Complete work
     status = D365_CompleteWork(workUser, "Steps 18-21 - Complete work")
     If Not status Then Exit Sub
